@@ -90,9 +90,9 @@ export DO_NPOESS="{{ DO_NPOESS }}"           # NPOESS products
 export DO_TRACKER="{{ DO_TRACKER }}"         # Hurricane track verification
 export DO_GENESIS="{{ DO_GENESIS }}"         # Cyclone genesis verification
 export DO_GENESIS_FSU="{{ DO_GENESIS_FSU }}" # Cyclone genesis verification (FSU)
-export DO_VERFOZN="YES"                  # Ozone data assimilation monitoring
-export DO_VERFRAD="YES"                  # Radiance data assimilation monitoring
-export DO_VMINMON="YES"                  # GSI minimization monitoring
+export DO_VERFOZN="NO"                   # Ozone data assimilation monitoring
+export DO_VERFRAD="NO"                   # Radiance data assimilation monitoring
+export DO_VMINMON="NO"                   # GSI minimization monitoring
 export DO_ANLSTAT="NO"                   # JEDI-based analysis statistics
 export DO_GSI_ANLSTAT="NO"               # GSI-based analysis statistics
 
@@ -519,7 +519,7 @@ export binary_diag=".false."
 # Cellular automata
 export DO_CA="YES"
 
-export DO_FIT2OBS="YES"      # Run fit to observations package
+export DO_FIT2OBS="NO"       # Run fit to observations package
 #--online archive of netcdf files for fit2obs verification
 export FHMAX_FITS=132
 if [[ "${FHMAX_FITS}" -gt "${FHMAX_GFS}" ]]; then
@@ -547,7 +547,7 @@ if [[ "${DO_JEDIATMVAR}" = "YES" ]]; then
    export DO_VERFOZN="NO"     # Ozone data assimilation monitoring
    export DO_VERFRAD="NO"     # Radiance data assimilation monitoring
    export DO_VMINMON="NO"     # GSI minimization monitoring
-   export DO_ANLSTAT="YES"    # JEDI-based analysis statistics
+   export DO_ANLSTAT="NO"     # JEDI-based analysis statistics
 else
    if [[ "${DO_AERO}" = "YES" || "${DO_JEDIOCNVAR}" = "YES" || "${DO_JEDISNOWDA}" = "YES" ]]; then
      export DO_ANLSTAT="YES"  # JEDI-based analysis statistics

@@ -16,6 +16,12 @@ export io_layout_y="{{ IO_LAYOUT_Y }}"
 
 export TASK_CONFIG_YAML="${PARMglobal}/gdas/atm/atm_det_config.yaml.j2"
 
+# Use 3D-FGAT (JEDI), with backgrounds at the start, middle and end of the window
+export DO_FGAT="{{ DO_FGAT | default('NO') }}"
+
+# Stop if any of the obs files in OBS_LIST_YAML are missing
+export REQUIRE_ALL_OBS="YES"
+
 export LOCALIZATION_TYPE="bump"
 
 export NUMBER_OUTER_LOOPS="{{ NUMBER_OUTER_LOOPS | default() }}"

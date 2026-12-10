@@ -1,0 +1,23 @@
+experiment:
+  net: gfs
+  mode: cycled
+  pslot: {{ 'pslot' | getenv }}
+  app: ATM
+  resdetatmos: 384
+  comroot: {{ 'RUNTESTS' | getenv }}/COMROOT
+  expdir: {{ 'RUNTESTS' | getenv }}/EXPDIR
+  icsdir: {{ BASE_IC }}/C384C192/20240610
+  idate: 2023040118
+  edate: 2023040200
+  nens: 0
+  interval: 0
+  start: cold
+  yaml: {{ HOMEglobal }}/dev/ci/cases/yamls/conv_3dfgat_gsi.yaml
+
+workflow:
+  engine: rocoto
+  rocoto:
+    maxtries: 2
+    cyclethrottle: 3
+    taskthrottle: 25
+    verbosity: 2

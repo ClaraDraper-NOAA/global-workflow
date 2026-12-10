@@ -169,4 +169,32 @@ export AIRS_CADS=".false."
 export CRIS_CADS=".false."
 export IASI_CADS=".false."
 
+# Conventional obs 3DVar-FGAT, matched to the JEDI experiment
+export CONVINFO="${PARMglobal}/conv_3dfgat/convinfo"
+export BERROR="${FIXglobal}/gdas/gsibec/${CASE_ANL}/gsi-coeffs-gfs-global.nc"
+export OBS_INPUT="${BUILD_GSINFO_DIR}/obs_input/obs_input_ops.txt"
+export SETUP="miter=1,niter(1)=50,qoption=2,factqmin=0.0,factqmax=0.0,write_diag(2)=.true.,tsensible=.false.,nhr_obsbin=3,cwoption=3,"
+export GRIDOPTS="nlayers(63)=1,nlayers(64)=1,"
+export BKGVERR="bkgv_flowdep=.false.,"
+export JCOPTS="ljcpdry=.false.,bamp_jcpdry=0.0,ljc4tlevs=.false.,"
+export STRONGOPTS="tlnmc_option=1,"
+export OBSQC="nvqc=.false.,hub_norm=.false.,"
+# No aircraft bias correction: use a bias file with no aircraft, every cycle. Leave aircraft_t_bc
+# at .true. (script default), as .false. makes GSI read aircraft from prepbufr, not acft_profiles.
+export GBIASAIR="${PARMglobal}/conv_3dfgat/aircftbias_empty.txt"
+export RAPIDREFRESH_CLDSURF="l_closeobs=.true.,"
+export INCVARS_ZERO_STRAT=""
+export hofx_2m_sfcfile=".true."
+export ignore_2mQM=".true."
+export USE_RADSTAT="NO"
+# Only prepbufr and satwnd are assimilated
+for _v in OSCATBF RAPIDSCATBF GSNDBF GSNDBF1 B1HRS2 B1MSU B1HRS3 B1HRS4 B1AMUA B1AMUB \
+    AQUAAMUA B1MHS ESHRS3 ESAMUA ESAMUB ESMHS HRS3DB AMUADB AMUBDB MHSDB AIRSBF IASIBF ESIASI \
+    IASIDB AMSREBF AMSR2BF GMI1CRBF SAPHIRBF SEVIRIBF AHIBF SSTVIIRS ABIBF CRISBF ESCRIS CRISDB \
+    CRISFSBF ESCRISFS CRISFSDB ATMSBF ESATMS ATMSDB SSMITBF SSMISBF SBUVBF OMPSNPBF OMPSTCBF \
+    OMPSLPBF GOMEBF OMIBF MLSBF SMIPCP TMIPCP GPSROBF B1AVHAM B1AVHPM HDOB OMIEFFNC OMPSNMEFFNC \
+    OMPSNPNC OMPSLPNC MLS55NC SAILDRONE GSBBF; do
+    export "${_v}=/dev/null"
+done
+
 echo "END: config.anal"

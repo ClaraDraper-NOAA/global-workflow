@@ -1,0 +1,13 @@
+defaults:
+  !INC {{ HOMEglobal }}/dev/parm/config/gfs/yaml/defaults.yaml
+base:
+  DO_JEDIATMVAR: "NO"
+  DO_JEDIATMENS: "NO"
+  DOIAU: "NO"
+  DO_ARCHCOM: "NO"
+  DO_METP: "NO"
+
+# gsibec files with the background error settings for these experiments (see the README there)
+fix_files:
+  replace:
+    gdas/gsibec: /scratch4/BMC/gsienkf/Clara.Draper/fix_gsibec/20260713

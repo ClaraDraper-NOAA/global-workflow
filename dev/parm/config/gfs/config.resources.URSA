@@ -57,7 +57,12 @@ case ${step} in
     export tasks_per_node=$(( max_tasks_per_node / threads_per_task ))
     ;;
 
-  "atmanlvar" | "atmensanlsol")
+  "atmanlvar")
+    export tasks_per_node=32
+    unset memory  # jobs are exclusive, and need more than the default 96GB per node
+    ;;
+
+  "atmensanlsol")
     export tasks_per_node=48
     ;;
 

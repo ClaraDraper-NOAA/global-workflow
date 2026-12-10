@@ -1,0 +1,20 @@
+defaults:
+  !INC {{ HOMEglobal }}/dev/parm/config/gfs/yaml/defaults.yaml
+base:
+  DO_JEDIATMVAR: "YES"
+  DO_JEDIATMENS: "NO"
+  DOIAU: "NO"
+  USE_IODADIR: "YES"
+  DO_ARCHCOM: "NO"
+  DO_METP: "NO"
+atmanl:
+  DO_FGAT: "YES"
+  LAYOUT_X_ATMANL: 8
+  LAYOUT_Y_ATMANL: 8
+  NUMBER_OUTER_LOOPS: 1
+  NINNER_LOOP1: 50
+
+# gsibec files with the background error settings for these experiments (see the README there)
+fix_files:
+  replace:
+    gdas/gsibec: /scratch4/BMC/gsienkf/Clara.Draper/fix_gsibec/20260713

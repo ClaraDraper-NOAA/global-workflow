@@ -13,10 +13,8 @@ if [[ "${DO_OCN}" == "YES" && "${DO_ICE}" == "YES" ]]; then
    export COUPLED=".true."
 fi
 
-# Turn off NST in JEDIATMVAR
-if [[ "${DO_JEDIATMVAR}" == "YES" ]]; then
-   export DONST="NO"
-fi
+# Turn off NST (in both the GSI and JEDI experiments)
+export DONST="NO"
 
 if [[ "${DO_GSISOILDA}" == "YES" ]]; then
     if [[ ${DO_LAND_IAU} = ".true." ]]; then

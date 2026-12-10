@@ -54,7 +54,7 @@ class AtmAnalysis(Analysis):
                 'npy_his': _res_his + 1,
                 'npz_his': self.task_config.LEVS - 1,
                 'npz': self.task_config.LEVS - 1,
-                'BKG_TSTEP': "PT1H",  # Placeholder for 4D applications
+                'BKG_TSTEP': "PT3H" if self.task_config.get('DO_FGAT', False) else "PT1H",  # 3D-FGAT uses 3 hourly backgrounds
                 'BERROR_YAML': _BERROR_YAML,
             }
         ))
@@ -92,7 +92,8 @@ class AtmAnalysis(Analysis):
 
         # Stage observation files
         logger.info(f"Staging observation files")
-        self.jedi_dict['atmanlvar'].stage_obsdatain(f"{self.task_config.COMIN_OBS}/atmos")
+        self.jedi_dict['atmanlvar'].stage_obsdatain(f"{self.task_config.COMIN_OBS}/atmos",
+                                                  required=self.task_config.get('REQUIRE_ALL_OBS', False))
 
         # Stage bias correction files
         logger.info(f"Staging bias correction files")

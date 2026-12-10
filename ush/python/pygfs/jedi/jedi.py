@@ -290,7 +290,7 @@ class Jedi:
                 logger.warning(f"No observers found in JEDI input config")
 
     @logit(logger)
-    def stage_obsdatain(self, comin) -> None:
+    def stage_obsdatain(self, comin: str, required: Optional[bool] = False) -> None:
         """Stage observation input files specified in JCB configuration dictionary
 
         This method will stage observation data files specified in the JCB configuration
@@ -300,6 +300,9 @@ class Jedi:
         ----------
         comin: str
             path to COM input directory
+        required: bool
+            Flag to raise an error if any of the observation files are missing.
+            Default is False, in which case missing files are skipped with a warning.
 
         Returns
         ----------
@@ -329,6 +332,12 @@ class Jedi:
                                   self.jcb_config[f'{self.component}_obsdatain_suffix'])
 
             fh_dict['copy_opt'].append([ob_src, ob_dest])
+
+        # If all observation files are required, list all that are missing then exit
+        if required:
+            missing = [src for src, _ in fh_dict['copy_opt'] if not os.path.isfile(src)]
+            if missing:
+                raise FileNotFoundError("Required observation files do not exist:\n" + "\n".join(missing))
 
         # Execute FileHandler sync
         FileHandler(fh_dict).sync()
