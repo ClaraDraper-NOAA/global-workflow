@@ -70,8 +70,12 @@ observation templates.
 Dropsondes, wind profilers, radiances, GNSS-RO and ozone are not assimilated.
 
 The observations are restricted (rstprod), so you need rstprod access.
-The JEDI experiment stops if any expected IODA file is missing. The files are read from the
-workflow's default `IODADIR` for Ursa (`dev/workflow/hosts/ursa.yaml`).
+The IODA files for JEDI are in `/scratch4/BMC/gsienkf/Clara.Draper/OBSFORGE` (`IODADIR` in
+`dev/ci/cases/yamls/conv_3dfgat_jedi.yaml`), for 00Z 2 April to 18Z 5 April 2023. JEDI stops if any
+expected file is missing.
+
+There are no ASCAT observations for 00Z 5 April (for GSI or JEDI), so the IODA files for that cycle
+contain no observations.
 
 ## Main differences between this GSI run and the workflow default
 

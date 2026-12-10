@@ -5,6 +5,7 @@ base:
   DO_JEDIATMENS: "NO"
   DOIAU: "NO"
   USE_IODADIR: "YES"
+  IODADIR: "/scratch4/BMC/gsienkf/Clara.Draper/OBSFORGE"
   DO_ARCHCOM: "NO"
   DO_METP: "NO"
 atmanl:

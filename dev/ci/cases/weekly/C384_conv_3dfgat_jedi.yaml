@@ -8,7 +8,7 @@ experiment:
   expdir: {{ 'RUNTESTS' | getenv }}/EXPDIR
   icsdir: {{ BASE_IC }}/C384C192/20240610
   idate: 2023040118
-  edate: 2023040200
+  edate: 2023040518
   nens: 0
   interval: 0
   start: cold
